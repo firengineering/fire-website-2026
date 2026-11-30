@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import { Box, Card, Link, Heading, Grid, GridItem, Button, Highlight } from "@chakra-ui/react";
 import { EmailIcon, ExternalLinkIcon } from "@chakra-ui/icons";
 import Image from "next/image";
+import { Sponsor, SPONSORS } from "@/data/sponsors";
 import { Bricolage_Grotesque, DM_Sans, Cedarville_Cursive } from "next/font/google";
 
 
@@ -49,66 +50,34 @@ export default function IndustryPage() {
                 <Grid templateColumns={"1fr 1fr"} gap={5} placeItems={"center"}
                     className={"mx-5 " + bodyFont.className}>
 
-                    <GridItem className="col shadow-lg hover:shadow-2xl transition-shadow duration-300" h={"100%"} >
-                        <Link href="https://www.vanguard.com.au/corporate/" isExternal>
-                            <Image src="/industry/vanguard.png" alt="FiRE+ logo" width={400} height={20} className="m-auto mt-10 my-3" />
-                        </Link>
+                    {
+                        SPONSORS.map((sponsor : Sponsor) => (
+                            <GridItem className="col shadow-lg hover:shadow-2xl transition-shadow duration-300" h={"100%"} >
+                                <Link href={sponsor.website} isExternal>
+                                    <Image src={`/industry/${sponsor.logo}`} alt={`${sponsor.name} logo`}
+                                     height={20} width={400} className="m-auto mt-10 my-3" />
+                                </Link>
 
-                        <p>
-                            {/* FROM THE AUG 2026 NEWSLETTER */}
-                            Vanguard is one of the world's largest investment management
-                            companies with more than 50 million investors worldwide who
-                            have worked in Australia for over 25 years and globally since 1975.
-                        </p>
+                                <p>{sponsor.description}</p>
 
-                        <Card className="p-2 my-4">
-                            <p>
-                                <i>
-                                    {/* FROM THE AUG 2026 NEWSLETTER */}
-                                    We are proud to continue our partnership with FIRE+
-                                    (Females in RMIT Engineering),
-                                    reinforcing our commitment to diversity, inclusion, and supporting
-                                    the next generation of engineering talent. As an inclusive
-                                    organisation, we are guided by our mission: to take a stand for
-                                    all investors, to treat them fairly, and to give them the best chance
-                                    for investment success.
-                                </i>
-                            </p>
-                        </Card>
+                                {
+                                    sponsor.message &&
+                                    <Card className="p-2 my-4">
+                                        <p><i>{sponsor.message}</i></p>
+                                    </Card>
+                                }
 
-                        <Button as={"a"} my={"2"}>
-                            <a href="https://www.vanguard.com.au/corporate/"
-                                target="_blank" rel="noopener noreferrer">
-                                Find Out More <ExternalLinkIcon />
-                            </a>
-                        </Button>
-                    </GridItem>
+                                <Button as={"a"} my={"2"}>
+                                    <a href={sponsor.website}
+                                        target="_blank" rel="noopener noreferrer">
+                                        Find Out More <ExternalLinkIcon />
+                                    </a>
+                                </Button>
+                            </GridItem>
+                        ))
+                    }
 
-                    <GridItem className="col shadow-lg hover:shadow-2xl transition-shadow duration-300" h={"100%"}>
-                        <Link href="https://www.vanguard.com.au/corporate/" isExternal>
-                            <Image src="/industry/kbr.png" alt="FiRE+ logo" width={300} height={20} className="m-auto mt-10 my-3" />
-                        </Link>
-
-                        <p>
-                            {/* FROM THE AUG 2026 NEWSLETTER */}
-                            KBR is a company operating in the field of science, technology
-                            and engineering, conducting projects and providing comprehensive,
-                            efficient, safe and sustainable solutions to their clients and the
-                            government to solve challenges in various fields such as space
-                            exploration, national security, climate change, and energy. For
-                            instance, KBR provide solutions for NASA regarding space exploration,
-                            health innovation, engineering, technological and scientific research.
-                        </p>
-
-                        <Button as={"a"} my={"2"}>
-                            <a href="https://www.kbr.com/en"
-                                target="_blank" rel="noopener noreferrer">
-                                Find Out More <ExternalLinkIcon />
-                            </a>
-                        </Button>
-                    </GridItem>
                 </Grid>
-
 
             </div>
 
